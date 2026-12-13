@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Copy, Check, Globe, Search, X } from "lucide-react";
+import { ArrowUpRight, Copy, Check, FileText, Globe, Search, X } from "lucide-react";
 import { PROJECTS, SITE_PROFILE } from "@/data/portfolio";
 
 interface CommandPaletteProps {
@@ -10,22 +10,81 @@ interface CommandPaletteProps {
   onClose: () => void;
 }
 
+interface QuickEntry {
+  id: string;
+  title: string;
+  badge: string;
+  subtitle: string;
+  href: string;
+  status?: "live" | "staged";
+  liveUrl?: string;
+}
+
+const PAGE_ENTRIES: QuickEntry[] = [
+  {
+    id: "route-resume",
+    title: "Interactive Resume & Print-to-PDF",
+    badge: "/resume",
+    subtitle: "1-page printable CV, experience, coursework & technical skills",
+    href: "/resume",
+  },
+  {
+    id: "route-certificates",
+    title: "Certificates & Recognition Gallery",
+    badge: "/certificates",
+    subtitle: "IIT Madras NPTEL, IIT Bombay, IBM SkillsBuild, BharatCares & Codex Hackathon",
+    href: "/certificates",
+  },
+  {
+    id: "route-hobbies",
+    title: "Hobbies & Media Reel",
+    badge: "/#hobbies",
+    subtitle: "Hackathons, Kolkata & Digha photography, UI design, music & gaming",
+    href: "/#hobbies",
+  },
+  {
+    id: "route-topology",
+    title: "DNS & Subdomain Control Plane",
+    badge: "/#topology",
+    subtitle: "CNAME routing table across Vercel, AWS, Render & GitHub Pages",
+    href: "/#topology",
+  },
+];
+
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const filtered = useMemo(() => {
+  const filtered = useMemo<QuickEntry[]>(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PROJECTS;
-    return PROJECTS.filter(
+    const projectEntries: QuickEntry[] = PROJECTS.filter(
       (p) =>
+        !q ||
         p.name.toLowerCase().includes(q) ||
         p.subdomain.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.stack.some((tech) => tech.toLowerCase().includes(q))
+    ).map((p) => ({
+      id: p.slug,
+      title: p.name,
+      badge: p.subdomain,
+      subtitle: p.tagline,
+      href: `/projects/${p.slug}`,
+      status: p.status,
+      liveUrl: p.liveUrl,
+    }));
+
+    const routeEntries = PAGE_ENTRIES.filter(
+      (r) =>
+        !q ||
+        r.title.toLowerCase().includes(q) ||
+        r.badge.toLowerCase().includes(q) ||
+        r.subtitle.toLowerCase().includes(q)
     );
+
+    return q ? [...routeEntries, ...projectEntries] : [...routeEntries, ...projectEntries];
   }, [query]);
 
   const activeIndex =
@@ -51,7 +110,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         e.preventDefault();
         const item = filtered[activeIndex];
         onClose();
-        router.push(`/projects/${item.slug}`);
+        router.push(item.href);
       }
     }
 
@@ -93,7 +152,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to subdomain (e.g. heimdall, veritas, FastAPI, Vercel)..."
+            placeholder="Jump to /resume, certificates, hobbies, or subdomain (e.g. heimdall, FastAPI)..."
             className="w-full bg-transparent font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button
@@ -112,11 +171,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               No subdomains match &quot;{query}&quot;.
             </div>
           ) : (
-            filtered.map((project, idx) => {
+            filtered.map((entry, idx) => {
               const active = idx === activeIndex;
               return (
                 <div
-                  key={project.slug}
+                  key={entry.id}
                   className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors ${
                     active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
                   }`}
@@ -126,48 +185,55 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     type="button"
                     onClick={() => {
                       onClose();
-                      router.push(`/projects/${project.slug}`);
+                      router.push(entry.href);
                     }}
                     className="flex min-w-0 flex-1 flex-col text-left"
                   >
                     <div className="flex items-center gap-2">
+                      {!entry.status && (
+                        <FileText className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                      )}
                       <span className="font-medium text-sm text-white">
-                        {project.name}
+                        {entry.title}
                       </span>
                       <span className="border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
-                        {project.subdomain}
+                        {entry.badge}
                       </span>
                     </div>
                     <span className="mt-0.5 truncate text-xs text-slate-400">
-                      {project.tagline}
+                      {entry.subtitle}
                     </span>
                   </button>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase ${
-                        project.status === "live"
-                          ? "text-emerald-300"
-                          : "text-sky-300"
-                      }`}
-                    >
+                    {entry.status && (
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          project.status === "live" ? "bg-emerald-400" : "bg-sky-400"
+                        className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase ${
+                          entry.status === "live"
+                            ? "text-emerald-300"
+                            : "text-sky-300"
                         }`}
-                      />
-                      {project.status}
-                    </span>
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            entry.status === "live"
+                              ? "bg-emerald-400"
+                              : "bg-sky-400"
+                          }`}
+                        />
+                        {entry.status}
+                      </span>
+                    )}
 
-                    {project.liveUrl && (
+                    {entry.liveUrl && (
                       <a
-                        href={project.liveUrl}
+                        href={entry.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         className="border border-white/12 bg-white/[0.04] p-1.5 text-slate-300 hover:border-amber-400/50 hover:text-amber-300"
-                        title={`Open ${project.name} live`}
-                        aria-label={`Open ${project.name} live deployment`}
+                        title={`Open ${entry.title} live`}
+                        aria-label={`Open ${entry.title} live deployment`}
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>

@@ -49,6 +49,43 @@ export interface HonorItem {
   detail: string;
 }
 
+export type CertificateCategory =
+  | "Cloud & AI"
+  | "Core CS & ML"
+  | "Internships & Hackathons";
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  category: CertificateCategory;
+  issued: string;
+  credentialId?: string;
+  verifyUrl?: string;
+  imagePath?: string;
+  summary: string;
+  skills: string[];
+}
+
+export interface HobbyItem {
+  id: string;
+  title: string;
+  code: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+}
+
+export interface HobbyMediaItem {
+  id: string;
+  type: "photo" | "video";
+  src: string;
+  title: string;
+  location: string;
+  capturedDate: string;
+  caption: string;
+}
+
 export const SITE_PROFILE = {
   name: "Sachin Kumar Singh",
   shortName: "Sachin",
@@ -560,3 +597,133 @@ export const PROJECTS: PortfolioProject[] = [
     dnsNote: "Deploy Node service on Render/Railway and point CNAME `auth` -> assigned origin host.",
   },
 ];
+
+export const RESUME_SUMMARY =
+  "Aspiring Software Development Engineer and Computer Science undergraduate with hands-on experience architecting full-stack web applications and real-time backend systems across Python, TypeScript, React.js, and Java. Spearheaded a 4-member developer team to build OmniPitch AI, architecting an asynchronous FastAPI streaming engine with Server-Sent Events (SSE) that reduced compilation latency to <5 seconds on AWS.";
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "codex-hackathon-2026",
+    title: "Top Finalist — ChatGPT Codex Hackathon 2026",
+    issuer: "OpenAI / Community Hackathon",
+    category: "Internships & Hackathons",
+    issued: "2026",
+    summary:
+      "Selected among top finalists for building Vyapari Sathi, an AI-powered Digital Bahi Khata & UPI statement reconciler serving Indian SMEs and kirana merchants.",
+    skills: ["React", "TypeScript", "Node.js", "Groq Llama 3.3", "FinTech UX"],
+  },
+  {
+    id: "bharatcares-genai-cloud",
+    title: "Generative AI & Cloud Computing Lead Intern",
+    issuer: "BharatCares® × IBM SkillsBuild × AICTE",
+    category: "Internships & Hackathons",
+    issued: "Jun 2026 – Jul 2026",
+    summary:
+      "Led a 4-member agile team to engineer and ship OmniPitch AI from concept to containerized AWS production using FastAPI and Server-Sent Events.",
+    skills: ["Team Leadership", "FastAPI", "SSE", "Docker", "AWS App Runner"],
+  },
+  {
+    id: "ibm-skillsbuild-genai",
+    title: "Generative AI & Cloud Computing Specialization",
+    issuer: "IBM SkillsBuild",
+    category: "Cloud & AI",
+    issued: "2026",
+    summary:
+      "Completed specialization covering generative AI application pipelines, prompt engineering, containerization, and cloud microservice deployment.",
+    skills: ["Generative AI", "LLM Pipelines", "Cloud Architecture", "Containers"],
+  },
+  {
+    id: "nptel-ml-iit-madras",
+    title: "Introduction to Machine Learning",
+    issuer: "NPTEL · IIT Madras",
+    category: "Core CS & ML",
+    issued: "2025",
+    credentialId: "NPTEL25CS46S349501001",
+    summary:
+      "Proctored national certification covering supervised & unsupervised learning, generalization, regularization, neural networks, and model evaluation.",
+    skills: ["Machine Learning", "Statistical Modeling", "Evaluation", "Python"],
+  },
+  {
+    id: "iit-bombay-java",
+    title: "Java Programming Training",
+    issuer: "IIT Bombay · Spoken Tutorial",
+    category: "Core CS & ML",
+    issued: "2024",
+    credentialId: "45517371IJ",
+    summary:
+      "Verified hands-on certification in object-oriented programming, collections, exception handling, and core Java engineering patterns.",
+    skills: ["Java", "OOP", "Collections", "Data Structures"],
+  },
+  {
+    id: "eduskills-android",
+    title: "Android Developer Virtual Internship",
+    issuer: "EduSkills Foundation®",
+    category: "Internships & Hackathons",
+    issued: "Oct 2025 – Nov 2025",
+    summary:
+      "Built native Kotlin Android modules following MVVM patterns, Retrofit networking, and Coroutines async pipelines with 35% less UI thread blocking.",
+    skills: ["Kotlin", "Android SDK", "MVVM", "Retrofit", "Coroutines"],
+  },
+  {
+    id: "vibe2ship-prototyping",
+    title: "Rapid AI-Product Prototyping Certification",
+    issuer: "Vibe2Ship",
+    category: "Cloud & AI",
+    issued: "2026",
+    summary:
+      "Validated rapid end-to-end AI product scoping, live telemetry instrumentation, and production cloud shipping workflows.",
+    skills: ["Rapid Prototyping", "AI Workflows", "Full-Stack Shipping"],
+  },
+  {
+    id: "ea-forage-swe",
+    title: "Software Engineering Job Simulation",
+    issuer: "Electronic Arts (Forage)",
+    category: "Core CS & ML",
+    issued: "2025",
+    summary:
+      "Completed practical engineering tasks spanning feature design proposals, C++ architecture modeling, and code quality optimization.",
+    skills: ["C++", "System Design", "Feature Specs", "Optimization"],
+  },
+];
+
+export const HOBBIES: HobbyItem[] = [
+  {
+    id: "hackathons",
+    title: "Hackathons & Weekend Prototyping",
+    code: "01 // BUILD",
+    tagline: "Turning wild whiteboard ideas into deployed URLs in 24–48 hours.",
+    description:
+      "Most of my favorite subdomains started as caffeine-fueled hackathon sprints—testing new AI models, shipping fast backends, and racing the submission clock.",
+    highlights: ["Rapid MVP Scoping", "Live Demo Storytelling", "Full-Stack Sprints"],
+  },
+  {
+    id: "photography-travel",
+    title: "Photography & Travel",
+    code: "02 // LENS",
+    tagline: "Chasing golden hour across Kolkata streets, coastal Digha, and festive nights.",
+    description:
+      "Stepping away from screens with a camera—capturing everyday street geometry, coastal horizons in Digha, Jagadharti Puja lights, and quiet village mornings.",
+    highlights: ["Kolkata Streets", "Digha Coastline", "Festive & Night Shots"],
+  },
+  {
+    id: "design-typography",
+    title: "UI/UX Design, Typography & Digital Art",
+    code: "03 // CRAFT",
+    tagline: "Obsessing over Swiss grids, hairline borders, and tactile dark interfaces.",
+    description:
+      "I enjoy designing visual systems from scratch—pairing monospace telemetry with crisp editorial typography, custom SVG marks, and zero-clutter layouts.",
+    highlights: ["Editorial Grids", "Design Systems", "SVG & Visual Craft"],
+  },
+  {
+    id: "music-gaming-fitness",
+    title: "Music, Gaming & Fitness",
+    code: "04 // RECHARGE",
+    tagline: "Lo-fi soundscapes, tactical games, and staying active off the clock.",
+    description:
+      "Balancing deep coding sessions with ambient playlists, competitive gaming sessions with friends, and regular workouts to reset focus.",
+    highlights: ["Ambient & Soundscapes", "Gaming", "Fitness & Sports"],
+  },
+];
+
+// Add your real photos/videos into `public/hobbies/` and register them here.
+export const HOBBY_MEDIA: HobbyMediaItem[] = [];

@@ -11,9 +11,10 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Stack", href: "/#stack" },
-  { label: "DNS Topology", href: "/#topology" },
+  { label: "Resume", href: "/resume" },
+  { label: "Certificates", href: "/#certificates" },
+  { label: "Hobbies", href: "/#hobbies" },
+  { label: "DNS", href: "/#topology" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -21,7 +22,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07090d]/85 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-[#07090d]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

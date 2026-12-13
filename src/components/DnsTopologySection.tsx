@@ -4,7 +4,11 @@ import { useState } from "react";
 import { Check, Copy, Network, ShieldCheck } from "lucide-react";
 import { PROJECTS, SITE_PROFILE } from "@/data/portfolio";
 
-export function DnsTopologySection() {
+export function DnsTopologySection({
+  sectionNumber = "06",
+}: {
+  sectionNumber?: string;
+}) {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [showAllRows, setShowAllRows] = useState(false);
 
@@ -30,7 +34,7 @@ export function DnsTopologySection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
-              04 // DNS &amp; Subdomain Topology
+              {`${sectionNumber} // DNS & Subdomain Topology`}
             </p>
             <h2
               id="topology-heading"

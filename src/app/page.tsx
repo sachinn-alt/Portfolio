@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Globe, Layers, Terminal } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText, Globe, Layers, Terminal } from "lucide-react";
+import { CertificatesSection } from "@/components/CertificatesSection";
 import { ContactFooter } from "@/components/ContactFooter";
 import { DnsTopologySection } from "@/components/DnsTopologySection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroRouterPanel } from "@/components/HeroRouterPanel";
+import { HobbiesSection } from "@/components/HobbiesSection";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { SubdomainDirectory } from "@/components/SubdomainDirectory";
 import { PROJECTS, SITE_PROFILE } from "@/data/portfolio";
@@ -42,6 +44,14 @@ export default function HomePage() {
                   <Layers className="h-4 w-4" />
                   <span>Explore {PROJECTS.length} Subdomains</span>
                   <ArrowDownRight className="h-4 w-4" />
+                </Link>
+
+                <Link
+                  href="/resume"
+                  className="inline-flex items-center gap-2 border border-white/15 bg-[#0c1017] px-5 py-2.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-amber-400/50 hover:text-amber-200"
+                >
+                  <FileText className="h-4 w-4 text-amber-400" />
+                  <span>Interactive CV</span>
                 </Link>
 
                 <Link
@@ -101,8 +111,10 @@ export default function HomePage() {
 
       <SubdomainDirectory />
       <ExperienceSection />
-      <DnsTopologySection />
-      <ContactFooter />
+      <CertificatesSection sectionNumber="04" />
+      <HobbiesSection sectionNumber="05" />
+      <DnsTopologySection sectionNumber="06" />
+      <ContactFooter sectionNumber="07" />
     </PortfolioShell>
   );
 }

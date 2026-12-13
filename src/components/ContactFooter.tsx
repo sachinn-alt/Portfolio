@@ -4,7 +4,11 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Code2, Copy, Mail, MapPin } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
 
-export function ContactFooter() {
+export function ContactFooter({
+  sectionNumber = "07",
+}: {
+  sectionNumber?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopyEmail() {
@@ -27,7 +31,7 @@ export function ContactFooter() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
-              05 // Connect &amp; Collaborate
+              {`${sectionNumber} // Connect & Collaborate`}
             </p>
             <h2
               id="contact-heading"

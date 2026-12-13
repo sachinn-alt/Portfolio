@@ -60,3 +60,42 @@ body {
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-sheet * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-sheet .print-muted {
+    color: #475569 !important;
+  }
+
+  .print-sheet .print-accent {
+    color: #b45309 !important;
+  }
+}
