@@ -7,11 +7,10 @@ import {
   ArrowUpRight,
   GitBranch,
   Globe,
-  Network,
+  Layers,
   Server,
 } from "lucide-react";
 import { ContactFooter } from "@/components/ContactFooter";
-import { CopyTextButton } from "@/components/CopyTextButton";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { PROJECTS, SITE_PROFILE } from "@/data/portfolio";
 
@@ -49,7 +48,6 @@ export default async function ProjectDetailPage({
   const project = PROJECTS[index];
   const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
-  const hostPrefix = project.subdomain.replace(`.${SITE_PROFILE.domain}`, "");
 
   return (
     <PortfolioShell>
@@ -159,40 +157,27 @@ export default async function ProjectDetailPage({
             <aside className="space-y-6 lg:col-span-5">
               <section className="hairline-panel p-6">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-400">
-                  <Network className="h-4 w-4" />
-                  <span>Subdomain DNS Routing</span>
+                  <Layers className="h-4 w-4" />
+                  <span>Deployment Overview</span>
                 </div>
 
                 <div className="mt-4 space-y-2 border border-white/10 bg-[#07090d] p-4 font-mono text-xs">
                   <div className="flex justify-between gap-2">
-                    <span className="text-slate-500">TYPE</span>
-                    <span className="text-white">CNAME</span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-slate-500">NAME</span>
-                    <span className="text-amber-300">{hostPrefix}</span>
-                  </div>
-                  <div className="flex flex-col gap-1 border-t border-white/8 pt-2">
-                    <span className="text-slate-500">TARGET</span>
-                    <span className="break-all text-slate-200">
-                      {project.cnameTarget}
-                    </span>
+                    <span className="text-slate-500">SUBDOMAIN</span>
+                    <span className="text-amber-300">{project.subdomain}</span>
                   </div>
                   <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
-                    <span className="text-slate-500">HOST</span>
+                    <span className="text-slate-500">CATEGORY</span>
+                    <span className="text-white">{project.category}</span>
+                  </div>
+                  <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
+                    <span className="text-slate-500">RUNTIME</span>
                     <span className="text-slate-300">{project.hostLabel}</span>
                   </div>
-                </div>
-
-                <p className="mt-3 text-xs leading-relaxed text-slate-400">
-                  {project.dnsNote}
-                </p>
-
-                <div className="mt-4">
-                  <CopyTextButton
-                    value={project.cnameTarget}
-                    label="Copy CNAME Target"
-                  />
+                  <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
+                    <span className="text-slate-500">YEAR</span>
+                    <span className="text-slate-300">{project.year}</span>
+                  </div>
                 </div>
               </section>
 

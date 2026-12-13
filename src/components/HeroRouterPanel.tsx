@@ -81,15 +81,15 @@ export function HeroRouterPanel() {
 
         <div className="space-y-1.5 border border-white/10 bg-[#07090d] p-3 font-mono text-[11px]">
           <div className="flex items-center justify-between gap-2 text-slate-400">
-            <span>CNAME TARGET</span>
-            <span className="truncate text-slate-200">{selected.cnameTarget}</span>
+            <span>DOMAIN</span>
+            <span className="truncate text-slate-200">{selected.category}</span>
           </div>
           <div className="flex items-center justify-between gap-2 text-slate-400">
             <span>BENCHMARK</span>
             <span className="truncate text-amber-300">{selected.impactMetric}</span>
           </div>
           <div className="flex items-center justify-between gap-2 text-slate-400">
-            <span>HOSTING TIER</span>
+            <span>RUNTIME</span>
             <span className="truncate text-slate-200">{selected.hostLabel}</span>
           </div>
         </div>

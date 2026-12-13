@@ -42,13 +42,6 @@ const PAGE_ENTRIES: QuickEntry[] = [
     subtitle: "Hackathons, Kolkata & Digha photography, UI design, music & gaming",
     href: "/#hobbies",
   },
-  {
-    id: "route-topology",
-    title: "DNS & Subdomain Control Plane",
-    badge: "/#topology",
-    subtitle: "CNAME routing table across Vercel, AWS, Render & GitHub Pages",
-    href: "/#topology",
-  },
 ];
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {

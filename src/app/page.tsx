@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, FileText, Globe, Layers, Terminal } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Award, FileText, Layers, Terminal } from "lucide-react";
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { ContactFooter } from "@/components/ContactFooter";
-import { DnsTopologySection } from "@/components/DnsTopologySection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroRouterPanel } from "@/components/HeroRouterPanel";
 import { HobbiesSection } from "@/components/HobbiesSection";
@@ -55,11 +54,11 @@ export default function HomePage() {
                 </Link>
 
                 <Link
-                  href="#topology"
+                  href="/certificates"
                   className="inline-flex items-center gap-2 border border-white/15 bg-[#0c1017] px-5 py-2.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white"
                 >
-                  <Globe className="h-4 w-4 text-amber-400" />
-                  <span>DNS Control Plane</span>
+                  <Award className="h-4 w-4 text-amber-400" />
+                  <span>Certificates</span>
                 </Link>
 
                 <a
@@ -113,8 +112,7 @@ export default function HomePage() {
       <ExperienceSection />
       <CertificatesSection sectionNumber="04" />
       <HobbiesSection sectionNumber="05" />
-      <DnsTopologySection sectionNumber="06" />
-      <ContactFooter sectionNumber="07" />
+      <ContactFooter sectionNumber="06" />
     </PortfolioShell>
   );
 }
