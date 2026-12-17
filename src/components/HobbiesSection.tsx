@@ -43,7 +43,7 @@ export function HobbiesSection({
   return (
     <section
       id="hobbies"
-      className="border-t border-white/10 py-16 sm:py-24"
+      className="border-t border-white/10 py-12 sm:py-20 lg:py-24"
       aria-labelledby="hobbies-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -205,24 +205,24 @@ export function HobbiesSection({
 
       {activeMedia && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-3 py-4 backdrop-blur-sm sm:px-4 sm:py-6"
           role="dialog"
           aria-modal="true"
           aria-label={activeMedia.title}
           onClick={() => setActiveMedia(null)}
         >
           <div
-            className="w-full max-w-3xl border border-white/15 bg-[#0c1017]"
+            className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto border border-white/15 bg-[#0c1017]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <div className="font-mono text-xs text-amber-300">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0c1017] px-4 py-3">
+              <div className="truncate pr-2 font-mono text-xs text-amber-300">
                 {activeMedia.location} · {activeMedia.capturedDate}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveMedia(null)}
-                className="border border-white/10 p-1 text-slate-400 hover:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 text-slate-400 hover:text-white sm:h-8 sm:w-8"
                 aria-label="Close media lightbox"
               >
                 <X className="h-4 w-4" />

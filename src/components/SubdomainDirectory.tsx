@@ -69,12 +69,12 @@ function ProjectCard({
   const externalFallback = project.liveUrl ?? project.githubUrl ?? "#projects";
 
   return (
-    <article className="hairline-panel group flex flex-col justify-between p-5 transition-colors sm:p-6">
-      <div>
+    <article className="hairline-panel group flex min-w-0 flex-col justify-between p-4 transition-colors sm:p-6">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 border border-white/10 bg-[#07090d] px-2.5 py-1 font-mono text-[11px] text-amber-300">
+          <div className="inline-flex max-w-full min-w-0 items-center gap-1.5 border border-white/10 bg-[#07090d] px-2.5 py-1 font-mono text-[11px] text-amber-300">
             <Globe className="h-3 w-3 shrink-0 text-amber-400" />
-            <span>{project.subdomain}</span>
+            <span className="truncate">{project.subdomain}</span>
           </div>
           <div className="flex items-center gap-1.5">
             {runtimeSynced && (
@@ -129,7 +129,7 @@ function ProjectCard({
             href={project.githubUrl ?? externalFallback}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
+            className="inline-flex min-h-[38px] items-center gap-1.5 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
           >
             <span>Inspect Repo</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ function ProjectCard({
         ) : (
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
+            className="inline-flex min-h-[38px] items-center gap-1.5 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
           >
             <span>Architecture</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-white/10 px-2.5 py-1 font-mono text-[11px] text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+              className="inline-flex min-h-[36px] items-center gap-1 border border-white/10 px-3 py-1.5 font-mono text-[11px] text-slate-300 transition-colors hover:border-white/25 hover:text-white"
             >
               <GitBranch className="h-3 w-3" />
               <span>Code</span>
@@ -162,7 +162,7 @@ function ProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] font-medium text-amber-200 transition-colors hover:bg-amber-400/20"
+              className="inline-flex min-h-[36px] items-center gap-1 border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-200 transition-colors hover:bg-amber-400/20"
             >
               <span>Live</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -236,7 +236,7 @@ export function SubdomainDirectory() {
   return (
     <section
       id="projects"
-      className="border-t border-white/10 py-16 sm:py-24"
+      className="border-t border-white/10 py-12 sm:py-20 lg:py-24"
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -298,8 +298,12 @@ export function SubdomainDirectory() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border border-white/10 bg-[#0c1017]/90 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+        <div className="mt-8 flex flex-col gap-3 border border-white/10 bg-[#0c1017]/90 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            role="tablist"
+            aria-label="Project categories"
+          >
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               return (
@@ -309,7 +313,7 @@ export function SubdomainDirectory() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
-                  className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
+                  className={`min-h-[38px] shrink-0 border px-3 py-1.5 font-mono text-xs transition-colors ${
                     active
                       ? "border-amber-400/60 bg-amber-400/15 text-amber-200"
                       : "border-white/10 bg-[#07090d] text-slate-300 hover:border-white/25 hover:text-white"
@@ -321,7 +325,7 @@ export function SubdomainDirectory() {
             })}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
             <div className="relative flex-1 sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
@@ -330,7 +334,7 @@ export function SubdomainDirectory() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter stack or subdomain..."
                 aria-label="Filter projects by name, stack, or subdomain"
-                className="w-full border border-white/12 bg-[#07090d] py-1.5 pl-9 pr-3 font-mono text-xs text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
+                className="min-h-[40px] w-full border border-white/12 bg-[#07090d] py-2 pl-9 pr-3 font-mono text-base text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none sm:min-h-[36px] sm:py-1.5 sm:text-xs"
               />
             </div>
 
@@ -338,7 +342,7 @@ export function SubdomainDirectory() {
               type="button"
               onClick={() => setLiveOnly((prev) => !prev)}
               aria-pressed={liveOnly}
-              className={`inline-flex items-center justify-center gap-2 border px-3 py-1.5 font-mono text-xs transition-colors ${
+              className={`inline-flex min-h-[40px] items-center justify-center gap-2 border px-3 py-2 font-mono text-xs transition-colors sm:min-h-[36px] sm:py-1.5 ${
                 liveOnly
                   ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
                   : "border-white/12 bg-[#07090d] text-slate-300 hover:border-white/25"

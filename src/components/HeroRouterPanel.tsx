@@ -12,13 +12,13 @@ export function HeroRouterPanel() {
   const selected = HERO_NODES.find((p) => p.slug === activeSlug) ?? HERO_NODES[0];
 
   return (
-    <div className="border border-white/12 bg-[#0c1017]/95">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-xs">
+    <div className="min-w-0 overflow-hidden border border-white/12 bg-[#0c1017]/95">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 font-mono text-xs">
         <div className="flex items-center gap-2 text-slate-300">
-          <Server className="h-3.5 w-3.5 text-amber-400" />
+          <Server className="h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>SUBDOMAIN_ROUTER</span>
         </div>
-        <span className="text-[11px] text-emerald-400">
+        <span className="truncate text-[11px] text-emerald-400">
           {SITE_PROFILE.domain} → *.{SITE_PROFILE.domain}
         </span>
       </div>
@@ -32,7 +32,7 @@ export function HeroRouterPanel() {
               key={node.slug}
               type="button"
               onClick={() => setActiveSlug(node.slug)}
-              className={`flex items-center justify-between border-b border-white/5 px-4 py-2.5 text-left font-mono text-xs transition-colors sm:odd:border-r sm:odd:border-white/5 ${
+              className={`flex min-w-0 items-center justify-between border-b border-white/5 px-4 py-3 text-left font-mono text-xs transition-colors sm:py-2.5 sm:odd:border-r sm:odd:border-white/5 ${
                 isSelected
                   ? "bg-amber-400/10 text-amber-300"
                   : "text-slate-300 hover:bg-white/[0.03]"
@@ -79,17 +79,17 @@ export function HeroRouterPanel() {
           </div>
         </div>
 
-        <div className="space-y-1.5 border border-white/10 bg-[#07090d] p-3 font-mono text-[11px]">
-          <div className="flex items-center justify-between gap-2 text-slate-400">
-            <span>DOMAIN</span>
+        <div className="space-y-2 border border-white/10 bg-[#07090d] p-3 font-mono text-[11px]">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+            <span className="shrink-0 text-slate-400">DOMAIN</span>
             <span className="truncate text-slate-200">{selected.category}</span>
           </div>
-          <div className="flex items-center justify-between gap-2 text-slate-400">
-            <span>BENCHMARK</span>
-            <span className="truncate text-amber-300">{selected.impactMetric}</span>
+          <div className="flex flex-col gap-0.5 border-t border-white/5 pt-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:border-0 sm:pt-0">
+            <span className="shrink-0 text-slate-400">BENCHMARK</span>
+            <span className="break-words text-amber-300 sm:truncate">{selected.impactMetric}</span>
           </div>
-          <div className="flex items-center justify-between gap-2 text-slate-400">
-            <span>RUNTIME</span>
+          <div className="flex flex-col gap-0.5 border-t border-white/5 pt-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:border-0 sm:pt-0">
+            <span className="shrink-0 text-slate-400">RUNTIME</span>
             <span className="truncate text-slate-200">{selected.hostLabel}</span>
           </div>
         </div>
@@ -97,7 +97,7 @@ export function HeroRouterPanel() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/projects/${selected.slug}`}
-            className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-amber-400/50 hover:text-amber-300"
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-2 font-mono text-xs text-white transition-colors hover:border-amber-400/50 hover:text-amber-300 sm:py-1.5"
           >
             <Layers className="h-3.5 w-3.5" />
             <span>Inspect Architecture</span>
@@ -108,7 +108,7 @@ export function HeroRouterPanel() {
               href={selected.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-amber-400/50 bg-amber-400/15 px-3 py-1.5 font-mono text-xs font-medium text-amber-200 transition-colors hover:bg-amber-400/25"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-amber-400/50 bg-amber-400/15 px-3 py-2 font-mono text-xs font-medium text-amber-200 transition-colors hover:bg-amber-400/25 sm:py-1.5"
             >
               <span>Launch App</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -120,7 +120,7 @@ export function HeroRouterPanel() {
               href={selected.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-white/10 px-3 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white sm:py-1.5"
             >
               <GitBranch className="h-3.5 w-3.5" />
               <span>Source</span>

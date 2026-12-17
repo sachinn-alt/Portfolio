@@ -56,10 +56,10 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="inline-flex items-center gap-2 border border-white/12 bg-[#0c1017] px-3 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-amber-400/50 hover:text-white"
+              className="inline-flex h-10 items-center gap-2 border border-white/12 bg-[#0c1017] px-3 font-mono text-xs text-slate-300 transition-colors hover:border-amber-400/50 hover:text-white sm:h-9"
               aria-label="Open subdomain quick launcher"
             >
-              <Search className="h-3.5 w-3.5 text-amber-400" />
+              <Search className="h-4 w-4 text-amber-400 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">Subdomains</span>
               <kbd className="hidden border border-white/15 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400 sm:inline">
                 ⌘K
@@ -80,7 +80,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-white/12 bg-[#0c1017] text-slate-300 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-white/12 bg-[#0c1017] text-slate-300 md:hidden"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
           >
@@ -90,26 +90,43 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#07090d] px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#07090d] px-4 py-4 md:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-white/5 pb-2 text-sm text-slate-200 hover:text-amber-300"
+                className="flex min-h-[44px] items-center border-b border-white/5 text-sm text-slate-200 hover:text-amber-300"
               >
                 {item.label}
               </Link>
             ))}
-            <a
-              href={SITE_PROFILE.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pt-1 font-mono text-xs text-amber-300"
-            >
-              github.com/{SITE_PROFILE.handle} ↗
-            </a>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {onOpenCommandPalette && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenCommandPalette();
+                  }}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 border border-white/12 bg-[#0c1017] px-3 font-mono text-xs text-slate-200"
+                >
+                  <Search className="h-3.5 w-3.5 text-amber-400" />
+                  <span>Quick Search</span>
+                </button>
+              )}
+              <a
+                href={SITE_PROFILE.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 border border-amber-400/40 bg-amber-400/10 px-3 font-mono text-xs text-amber-300"
+              >
+                <Terminal className="h-3.5 w-3.5" />
+                <span>@{SITE_PROFILE.handle} ↗</span>
+              </a>
+            </div>
           </nav>
         </div>
       )}

@@ -63,9 +63,9 @@ export default async function ProjectDetailPage({
 
           <header className="mt-8 border border-white/12 bg-[#0c1017]/95 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2 border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-xs text-amber-200">
-                <Globe className="h-3.5 w-3.5 text-amber-400" />
-                <span>{project.subdomain}</span>
+              <div className="inline-flex max-w-full min-w-0 items-center gap-2 border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-xs text-amber-200">
+                <Globe className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span className="truncate">{project.subdomain}</span>
               </div>
 
               <div className="flex items-center gap-2 font-mono text-xs">
@@ -129,7 +129,7 @@ export default async function ProjectDetailPage({
           </header>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
               <section className="hairline-panel p-6">
                 <h2 className="font-mono text-xs uppercase tracking-widest text-amber-400">
                   Overview &amp; Problem Space
@@ -154,27 +154,27 @@ export default async function ProjectDetailPage({
               </section>
             </div>
 
-            <aside className="space-y-6 lg:col-span-5">
-              <section className="hairline-panel p-6">
+            <aside className="min-w-0 space-y-6 lg:col-span-5">
+              <section className="hairline-panel p-5 sm:p-6">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-400">
                   <Layers className="h-4 w-4" />
                   <span>Deployment Overview</span>
                 </div>
 
                 <div className="mt-4 space-y-2 border border-white/10 bg-[#07090d] p-4 font-mono text-xs">
-                  <div className="flex justify-between gap-2">
+                  <div className="flex flex-wrap justify-between gap-2">
                     <span className="text-slate-500">SUBDOMAIN</span>
-                    <span className="text-amber-300">{project.subdomain}</span>
+                    <span className="break-all text-right text-amber-300">{project.subdomain}</span>
                   </div>
-                  <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/8 pt-2">
                     <span className="text-slate-500">CATEGORY</span>
                     <span className="text-white">{project.category}</span>
                   </div>
-                  <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/8 pt-2">
                     <span className="text-slate-500">RUNTIME</span>
-                    <span className="text-slate-300">{project.hostLabel}</span>
+                    <span className="text-right text-slate-300">{project.hostLabel}</span>
                   </div>
-                  <div className="flex justify-between gap-2 border-t border-white/8 pt-2">
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/8 pt-2">
                     <span className="text-slate-500">YEAR</span>
                     <span className="text-slate-300">{project.year}</span>
                   </div>
@@ -206,35 +206,35 @@ export default async function ProjectDetailPage({
           >
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="hairline-panel flex items-center justify-between p-4 transition-colors hover:border-amber-400/40"
+              className="hairline-panel flex min-w-0 items-center justify-between gap-3 p-4 transition-colors hover:border-amber-400/40"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="font-mono text-[11px] uppercase text-slate-500">
                   Previous Subdomain
                 </div>
-                <div className="mt-1 font-display text-base font-semibold text-white">
+                <div className="mt-1 truncate font-display text-base font-semibold text-white">
                   {prevProject.name}
                 </div>
-                <div className="font-mono text-xs text-amber-300">
+                <div className="truncate font-mono text-xs text-amber-300">
                   {prevProject.subdomain}
                 </div>
               </div>
-              <ArrowLeft className="h-4 w-4 text-slate-400" />
+              <ArrowLeft className="h-4 w-4 shrink-0 text-slate-400" />
             </Link>
 
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="hairline-panel flex items-center justify-between p-4 text-right transition-colors hover:border-amber-400/40"
+              className="hairline-panel flex min-w-0 items-center justify-between gap-3 p-4 text-right transition-colors hover:border-amber-400/40"
             >
-              <ArrowRight className="h-4 w-4 text-slate-400" />
-              <div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+              <div className="min-w-0">
                 <div className="font-mono text-[11px] uppercase text-slate-500">
                   Next Subdomain
                 </div>
-                <div className="mt-1 font-display text-base font-semibold text-white">
+                <div className="mt-1 truncate font-display text-base font-semibold text-white">
                   {nextProject.name}
                 </div>
-                <div className="font-mono text-xs text-amber-300">
+                <div className="truncate font-mono text-xs text-amber-300">
                   {nextProject.subdomain}
                 </div>
               </div>

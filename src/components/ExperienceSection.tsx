@@ -11,7 +11,7 @@ export function ExperienceSection() {
     <>
       <section
         id="experience"
-        className="border-t border-white/10 py-16 sm:py-24"
+        className="border-t border-white/10 py-12 sm:py-20 lg:py-24"
         aria-labelledby="experience-heading"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -138,7 +138,7 @@ export function ExperienceSection() {
 
       <section
         id="stack"
-        className="border-t border-white/10 py-16 sm:py-24"
+        className="border-t border-white/10 py-12 sm:py-20 lg:py-24"
         aria-labelledby="stack-heading"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

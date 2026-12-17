@@ -42,22 +42,22 @@ export function ResumeView() {
   }
 
   return (
-    <div className="bg-architectural-grid py-10 sm:py-16">
+    <div className="bg-architectural-grid py-8 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 border border-white/12 bg-[#0c1017]/95 p-4">
+        <div className="no-print mb-6 flex flex-col gap-3 border border-white/12 bg-[#0c1017]/95 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs text-slate-300 transition-colors hover:text-amber-300"
+            className="inline-flex min-h-[38px] items-center gap-2 font-mono text-xs text-slate-300 transition-colors hover:text-amber-300"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Portfolio</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => setShowPhone((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 border border-white/15 bg-[#07090d] px-3 py-1.5 font-mono text-xs text-slate-300 hover:border-white/30 hover:text-white"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-white/15 bg-[#07090d] px-3 py-1.5 font-mono text-xs text-slate-300 hover:border-white/30 hover:text-white sm:min-h-[36px]"
             >
               {showPhone ? (
                 <>
@@ -75,7 +75,7 @@ export function ResumeView() {
             <button
               type="button"
               onClick={copyResumeUrl}
-              className="inline-flex items-center gap-1.5 border border-white/15 bg-[#07090d] px-3 py-1.5 font-mono text-xs text-slate-300 hover:border-white/30 hover:text-white"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-white/15 bg-[#07090d] px-3 py-1.5 font-mono text-xs text-slate-300 hover:border-white/30 hover:text-white sm:min-h-[36px]"
             >
               {copiedLink ? (
                 <>
@@ -93,7 +93,7 @@ export function ResumeView() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 border border-amber-400/60 bg-amber-400/15 px-4 py-1.5 font-mono text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-400/25"
+              className="col-span-2 inline-flex min-h-[42px] items-center justify-center gap-2 border border-amber-400/60 bg-amber-400/15 px-4 py-2 font-mono text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-400/25 sm:col-span-1 sm:min-h-[36px] sm:py-1.5"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print / Save as PDF</span>
@@ -101,7 +101,7 @@ export function ResumeView() {
           </div>
         </div>
 
-        <article className="print-sheet border border-white/15 bg-[#0c1017] p-6 sm:p-10">
+        <article className="print-sheet border border-white/15 bg-[#0c1017] p-5 sm:p-10">
           <header className="border-b border-white/12 pb-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -119,10 +119,10 @@ export function ResumeView() {
               </div>
             </div>
 
-            <div className="print-muted mt-4 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-slate-300">
+            <div className="print-muted mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-slate-300">
               <a
                 href={SITE_PROFILE.links.email}
-                className="underline decoration-white/20 underline-offset-4 hover:text-amber-300"
+                className="break-all underline decoration-white/20 underline-offset-4 hover:text-amber-300"
               >
                 {SITE_PROFILE.email}
               </a>

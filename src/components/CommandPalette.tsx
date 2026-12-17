@@ -125,14 +125,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-3 pt-4 backdrop-blur-sm sm:px-4 sm:pt-20"
       role="dialog"
       aria-modal="true"
       aria-label="Subdomain quick launcher"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl border border-white/15 bg-[#0c1017] shadow-2xl"
+        className="flex max-h-[86dvh] w-full max-w-2xl flex-col border border-white/15 bg-[#0c1017] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
@@ -145,20 +145,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to /resume, certificates, hobbies, or subdomain (e.g. heimdall, FastAPI)..."
-            className="w-full bg-transparent font-mono text-sm text-white placeholder:text-slate-500 focus:outline-none"
+            placeholder="Jump to /resume, certificates, or subdomain..."
+            className="w-full bg-transparent font-mono text-base text-white placeholder:text-slate-500 focus:outline-none sm:text-sm"
           />
           <button
             type="button"
             onClick={onClose}
-            className="border border-white/10 p-1 text-slate-400 hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 text-slate-400 hover:text-white sm:h-7 sm:w-7"
             aria-label="Close launcher"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-white/5">
+        <div className="flex-1 overflow-y-auto divide-y divide-white/5 sm:max-h-80">
           {filtered.length === 0 ? (
             <div className="px-4 py-8 text-center font-mono text-xs text-slate-400">
               No subdomains match &quot;{query}&quot;.
@@ -239,7 +239,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#07090d] px-4 py-2.5 font-mono text-[11px] text-slate-400">
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             <span>↑↓ Navigate</span>
             <span>↵ Case Study</span>
             <span>ESC Close</span>

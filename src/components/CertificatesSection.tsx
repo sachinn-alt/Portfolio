@@ -98,7 +98,7 @@ export function CertificatesSection({
   return (
     <section
       id="certificates"
-      className={fullPage ? "py-14 sm:py-20" : "border-t border-white/10 py-16 sm:py-24"}
+      className={fullPage ? "py-10 sm:py-20" : "border-t border-white/10 py-12 sm:py-20 lg:py-24"}
       aria-labelledby="certificates-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -131,9 +131,9 @@ export function CertificatesSection({
           )}
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border border-white/10 bg-[#0c1017]/90 p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border border-white/10 bg-[#0c1017]/90 p-3.5 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
           <div
-            className="flex flex-wrap gap-2"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="tablist"
             aria-label="Certificate categories"
           >
@@ -146,7 +146,7 @@ export function CertificatesSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
-                  className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
+                  className={`min-h-[38px] shrink-0 border px-3 py-1.5 font-mono text-xs transition-colors ${
                     active
                       ? "border-amber-400/60 bg-amber-400/15 text-amber-200"
                       : "border-white/10 bg-[#07090d] text-slate-300 hover:border-white/25 hover:text-white"
@@ -166,7 +166,7 @@ export function CertificatesSection({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search issuer, skill, or ID..."
               aria-label="Filter certificates"
-              className="w-full border border-white/12 bg-[#07090d] py-1.5 pl-9 pr-3 font-mono text-xs text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
+              className="min-h-[40px] w-full border border-white/12 bg-[#07090d] py-2 pl-9 pr-3 font-mono text-base text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none sm:min-h-[36px] sm:py-1.5 sm:text-xs"
             />
           </div>
         </div>
@@ -311,25 +311,25 @@ export function CertificatesSection({
 
       {selectedCert && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-3 py-4 backdrop-blur-sm sm:px-4 sm:py-6"
           role="dialog"
           aria-modal="true"
           aria-label={selectedCert.title}
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="w-full max-w-2xl border border-white/15 bg-[#0c1017] shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto border border-white/15 bg-[#0c1017] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0c1017] px-4 py-3 sm:px-5 sm:py-3.5">
               <div className="flex items-center gap-2 font-mono text-xs text-amber-300">
-                <Award className="h-4 w-4" />
+                <Award className="h-4 w-4 shrink-0" />
                 <span>CREDENTIAL INSPECTOR</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="border border-white/10 p-1 text-slate-400 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center border border-white/10 text-slate-400 hover:text-white sm:h-8 sm:w-8"
                 aria-label="Close certificate preview"
               >
                 <X className="h-4 w-4" />

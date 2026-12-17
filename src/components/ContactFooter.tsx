@@ -24,7 +24,7 @@ export function ContactFooter({
   return (
     <footer
       id="contact"
-      className="border-t border-white/10 bg-[#05070a] py-16 sm:py-20"
+      className="border-t border-white/10 bg-[#05070a] py-12 sm:py-20"
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -45,19 +45,19 @@ export function ContactFooter({
               collaboration, architecture discussions, or project demos.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={SITE_PROFILE.links.email}
-                className="inline-flex items-center gap-2 border border-amber-400/50 bg-amber-400/15 px-4 py-2.5 font-mono text-xs font-medium text-amber-200 transition-colors hover:bg-amber-400/25"
+                className="inline-flex max-w-full min-h-[42px] items-center justify-center gap-2 border border-amber-400/50 bg-amber-400/15 px-4 py-2.5 font-mono text-xs font-medium text-amber-200 transition-colors hover:bg-amber-400/25 sm:w-auto"
               >
-                <Mail className="h-4 w-4" />
-                <span>{SITE_PROFILE.email}</span>
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="break-all">{SITE_PROFILE.email}</span>
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 border border-white/15 bg-[#0c1017] px-4 py-2.5 font-mono text-xs text-slate-200 transition-colors hover:border-white/30 hover:text-white"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 border border-white/15 bg-[#0c1017] px-4 py-2.5 font-mono text-xs text-slate-200 transition-colors hover:border-white/30 hover:text-white sm:w-auto"
               >
                 {copied ? (
                   <>
