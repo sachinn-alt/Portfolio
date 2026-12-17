@@ -69,9 +69,32 @@ button {
   border-color: var(--border-strong);
 }
 
+@keyframes zero-g-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.35deg);
+  }
+}
+
+.zero-g-mode .hairline-panel {
+  animation: zero-g-float 3.4s ease-in-out infinite;
+}
+
+.zero-g-mode .hairline-panel:nth-child(even) {
+  animation-delay: -1.7s;
+  animation-direction: reverse;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .zero-g-mode .hairline-panel {
+    animation: none !important;
   }
 }
 

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Search, Terminal, X } from "lucide-react";
+import { Gamepad2, Menu, Search, Terminal, X } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
 
 interface NavbarProps {
   onOpenCommandPalette?: () => void;
+  onOpenPlayground?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-export function Navbar({ onOpenCommandPalette }: NavbarProps) {
+export function Navbar({ onOpenCommandPalette, onOpenPlayground }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -52,6 +53,19 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {onOpenPlayground && (
+            <button
+              type="button"
+              onClick={onOpenPlayground}
+              className="inline-flex h-10 items-center gap-1.5 border border-white/12 bg-[#0c1017] px-2.5 font-mono text-xs text-slate-300 transition-colors hover:border-amber-400/50 hover:text-amber-300 sm:h-9 sm:px-3"
+              aria-label="Open interactive playground"
+              title="Off-Clock Playground (G)"
+            >
+              <Gamepad2 className="h-4 w-4 text-amber-400 sm:h-3.5 sm:w-3.5" />
+              <span className="hidden lg:inline">Play</span>
+            </button>
+          )}
+
           {onOpenCommandPalette && (
             <button
               type="button"

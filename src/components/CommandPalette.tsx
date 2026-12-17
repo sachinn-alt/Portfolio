@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Copy, Check, FileText, Globe, Search, X } from "lucide-react";
+import { ArrowUpRight, Copy, Check, FileText, Gamepad2, Globe, Search, X } from "lucide-react";
 import { PROJECTS, SITE_PROFILE } from "@/data/portfolio";
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
+  onOpenPlayground?: () => void;
 }
 
 interface QuickEntry {
@@ -16,11 +17,20 @@ interface QuickEntry {
   badge: string;
   subtitle: string;
   href: string;
+  action?: "playground";
   status?: "live" | "staged";
   liveUrl?: string;
 }
 
 const PAGE_ENTRIES: QuickEntry[] = [
+  {
+    id: "action-playground",
+    title: "Off-Clock Playground (Arcade · Lo-Fi · Gravity)",
+    badge: "Press G",
+    subtitle: "Play Cyber Snake, 2048, 16-step Lo-Fi Synth, or Gravity Sandbox",
+    href: "#playground",
+    action: "playground",
+  },
   {
     id: "route-resume",
     title: "Interactive Resume & Print-to-PDF",
@@ -44,7 +54,7 @@ const PAGE_ENTRIES: QuickEntry[] = [
   },
 ];
 
-export function CommandPalette({ open, onClose }: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, onOpenPlayground }: CommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -103,13 +113,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         e.preventDefault();
         const item = filtered[activeIndex];
         onClose();
-        router.push(item.href);
+        if (item.action === "playground" && onOpenPlayground) {
+          onOpenPlayground();
+        } else {
+          router.push(item.href);
+        }
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, filtered, activeIndex, onClose, router]);
+  }, [open, filtered, activeIndex, onClose, router, onOpenPlayground]);
 
   if (!open) return null;
 
@@ -178,14 +192,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     type="button"
                     onClick={() => {
                       onClose();
-                      router.push(entry.href);
+                      if (entry.action === "playground" && onOpenPlayground) {
+                        onOpenPlayground();
+                      } else {
+                        router.push(entry.href);
+                      }
                     }}
                     className="flex min-w-0 flex-1 flex-col text-left"
                   >
                     <div className="flex items-center gap-2">
-                      {!entry.status && (
+                      {entry.action === "playground" ? (
+                        <Gamepad2 className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                      ) : !entry.status ? (
                         <FileText className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-                      )}
+                      ) : null}
                       <span className="font-medium text-sm text-white">
                         {entry.title}
                       </span>
