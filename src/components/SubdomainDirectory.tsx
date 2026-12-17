@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   GitBranch,
   Globe,
+  RefreshCw,
   Search,
   Sparkles,
 } from "lucide-react";
@@ -15,6 +16,15 @@ import {
   type PortfolioProject,
   type ProjectCategory,
 } from "@/data/portfolio";
+import type { SyncedGitHubProject } from "@/lib/github-sync";
+
+type DisplayProject = PortfolioProject | SyncedGitHubProject;
+
+interface GitHubSyncResponse {
+  synced: boolean;
+  discoveredCount?: number;
+  newProjects?: SyncedGitHubProject[];
+}
 
 const CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
@@ -23,6 +33,10 @@ const CATEGORIES: Array<"All" | ProjectCategory> = [
   "Full-Stack",
   "Civic & Applied",
 ];
+
+function isRuntimeSynced(project: DisplayProject): project is SyncedGitHubProject {
+  return "syncedFromGitHub" in project && project.syncedFromGitHub === true;
+}
 
 function StatusBadge({ status }: { status: PortfolioProject["status"] }) {
   const isLive = status === "live";
@@ -48,9 +62,12 @@ function ProjectCard({
   project,
   compact = false,
 }: {
-  project: PortfolioProject;
+  project: DisplayProject;
   compact?: boolean;
 }) {
+  const runtimeSynced = isRuntimeSynced(project);
+  const externalFallback = project.liveUrl ?? project.githubUrl ?? "#projects";
+
   return (
     <article className="hairline-panel group flex flex-col justify-between p-5 transition-colors sm:p-6">
       <div>
@@ -59,12 +76,25 @@ function ProjectCard({
             <Globe className="h-3 w-3 shrink-0 text-amber-400" />
             <span>{project.subdomain}</span>
           </div>
-          <StatusBadge status={project.status} />
+          <div className="flex items-center gap-1.5">
+            {runtimeSynced && (
+              <span className="border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-200">
+                GitHub Sync
+              </span>
+            )}
+            <StatusBadge status={project.status} />
+          </div>
         </div>
 
         <div className="mt-4 flex items-baseline justify-between gap-3">
           <h3 className="font-display text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-amber-300">
-            <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+            {runtimeSynced ? (
+              <a href={externalFallback} target="_blank" rel="noopener noreferrer">
+                {project.name}
+              </a>
+            ) : (
+              <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+            )}
           </h3>
           <span className="font-mono text-[11px] text-slate-500">
             {project.year}
@@ -94,13 +124,25 @@ function ProjectCard({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-4">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
-        >
-          <span>Architecture</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        {runtimeSynced ? (
+          <a
+            href={project.githubUrl ?? externalFallback}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
+          >
+            <span>Inspect Repo</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        ) : (
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 transition-colors hover:text-amber-300"
+          >
+            <span>Architecture</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        )}
 
         <div className="flex items-center gap-2">
           {project.githubUrl && (
@@ -136,10 +178,45 @@ export function SubdomainDirectory() {
   const [category, setCategory] = useState<"All" | ProjectCategory>("All");
   const [liveOnly, setLiveOnly] = useState(false);
   const [query, setQuery] = useState("");
+  const [runtimeSynced, setRuntimeSynced] = useState<SyncedGitHubProject[]>([]);
+  const [syncState, setSyncState] = useState<"idle" | "syncing" | "synced" | "offline">("idle");
+
+  const syncFromGitHub = useCallback(async () => {
+    setSyncState("syncing");
+    try {
+      const res = await fetch("/api/github-repos");
+      if (!res.ok) {
+        setSyncState("offline");
+        return;
+      }
+      const data = (await res.json()) as GitHubSyncResponse;
+      if (data.synced && Array.isArray(data.newProjects)) {
+        setRuntimeSynced(data.newProjects);
+        setSyncState("synced");
+      } else {
+        setSyncState("offline");
+      }
+    } catch {
+      setSyncState("offline");
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void syncFromGitHub();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [syncFromGitHub]);
+
+  const allProjects = useMemo<DisplayProject[]>(() => {
+    const staticSlugs = new Set(PROJECTS.map((p) => p.slug));
+    const extras = runtimeSynced.filter((p) => !staticSlugs.has(p.slug));
+    return [...PROJECTS, ...extras];
+  }, [runtimeSynced]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PROJECTS.filter((project) => {
+    return allProjects.filter((project) => {
       if (category !== "All" && project.category !== category) return false;
       if (liveOnly && project.status !== "live") return false;
       if (!q) return true;
@@ -151,7 +228,7 @@ export function SubdomainDirectory() {
         project.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [category, liveOnly, query]);
+  }, [allProjects, category, liveOnly, query]);
 
   const flagship = filtered.filter((p) => p.featured);
   const directory = filtered.filter((p) => !p.featured);
@@ -179,14 +256,45 @@ export function SubdomainDirectory() {
               <code className="border border-white/10 bg-[#0c1017] px-1.5 py-0.5 font-mono text-xs text-amber-300">
                 *.iamsachin.tech
               </code>{" "}
-              subdomain with independent hosting on Vercel, AWS, Render, or GitHub Pages.
+              subdomain — automatically syncing new public GitHub repositories
+              from{" "}
+              <a
+                href="https://github.com/sachinn-alt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-amber-300 underline decoration-amber-400/40 underline-offset-4 hover:text-amber-200"
+              >
+                @sachinn-alt
+              </a>
+              .
             </p>
           </div>
 
-          <div className="font-mono text-xs text-slate-400">
-            Showing{" "}
-            <span className="text-white font-semibold">{filtered.length}</span>{" "}
-            of {PROJECTS.length} subdomains
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
+            <button
+              type="button"
+              onClick={() => void syncFromGitHub()}
+              disabled={syncState === "syncing"}
+              className="inline-flex items-center gap-1.5 border border-white/12 bg-[#0c1017] px-3 py-1.5 text-xs text-slate-200 transition-colors hover:border-amber-400/50 hover:text-amber-300 disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 text-amber-400 ${
+                  syncState === "syncing" ? "animate-spin" : ""
+                }`}
+              />
+              <span>
+                {syncState === "syncing"
+                  ? "Syncing GitHub..."
+                  : syncState === "synced" && runtimeSynced.length > 0
+                  ? `Synced +${runtimeSynced.length} GitHub`
+                  : "Sync from GitHub"}
+              </span>
+            </button>
+            <span>
+              Showing{" "}
+              <span className="font-semibold text-white">{filtered.length}</span>{" "}
+              of {allProjects.length} projects
+            </span>
           </div>
         </div>
 

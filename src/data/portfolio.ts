@@ -1,3 +1,5 @@
+import githubSyncedRaw from "./github-synced.json";
+
 export type ProjectCategory =
   | "AI & Agents"
   | "Systems & Infra"
@@ -210,7 +212,7 @@ export const HONORS_AND_CERTS: HonorItem[] = [
   },
 ];
 
-export const PROJECTS: PortfolioProject[] = [
+export const CURATED_PROJECTS: PortfolioProject[] = [
   {
     slug: "heimdall-cache",
     name: "HeimdallCache",
@@ -596,6 +598,217 @@ export const PROJECTS: PortfolioProject[] = [
     githubUrl: "https://github.com/sachinn-alt/shield_auth",
     dnsNote: "Deploy Node service on Render/Railway and point CNAME `auth` -> assigned origin host.",
   },
+  {
+    slug: "pantry",
+    name: "Pantry",
+    subdomain: "pantry.iamsachin.tech",
+    hostLabel: "MERN + GitHub Pages",
+    cnameTarget: "sachinn-alt.github.io",
+    status: "live",
+    featured: false,
+    year: "2026",
+    category: "Full-Stack",
+    tags: ["MERN", "Zod", "Zero-Waste"],
+    tagline:
+      "Full-stack MERN smart kitchen inventory, UTC expiry alert system, and multi-cuisine meal matcher with automatic stock deduction.",
+    summary:
+      "Built to cut household food waste by tracking Fridge, Freezer, Pantry, and Counter stock across UTC expiry boundaries. Matches 10 global cuisines against non-expired inventory, suggests in-stock spice/herb substitutes, converts metric and culinary units during cooking, and auto-populates budget-capped shopping lists via MongoDB bulkWrite.",
+    impactMetric: "16/16 Vitest + Supertest Passing · MongoDB $facet & bulkWrite",
+    architectureHighlights: [
+      "Mongoose ODM pipeline using $facet analytics, pre-validate normalization hooks, and binary ImageAsset upload storage.",
+      "Express REST API validated strictly with Zod schemas, requestTiming latency headers, and centralized error envelopes.",
+      "Plural & prep-aware ingredient matcher (Bay Leaves -> bay leaf, Ground Cumin <-> Cumin Seeds) plus offline localStorage fallback.",
+    ],
+    stack: ["MongoDB", "Express.js", "React 18", "Node.js", "Zod", "Vite", "Vitest"],
+    liveUrl: "https://sachinn-alt.github.io/pantry/",
+    githubUrl: "https://github.com/sachinn-alt/pantry",
+    dnsNote: "Add CNAME `pantry` -> `sachinn-alt.github.io` and link custom domain in GitHub Pages.",
+  },
+  {
+    slug: "provenance",
+    name: "Provenance",
+    subdomain: "provenance.iamsachin.tech",
+    hostLabel: "Vercel Production",
+    cnameTarget: "cname.vercel-dns.com",
+    status: "live",
+    featured: true,
+    year: "2026",
+    category: "AI & Agents",
+    tags: ["Data Intelligence", "Agent DAG", "Verification"],
+    tagline:
+      "Autonomous multi-agent data intelligence workbench transforming plain-English queries into deduplicated, source-backed datasets.",
+    summary:
+      "Eliminates brittle web scrapers and raw LLM hallucinations by orchestrating a 6-stage pipeline: Intent Deconstruction, Source Discovery, Page Harvesting, Structured Extraction, Deduplication & Normalization, and Lineage Indexing.",
+    impactMetric: "6-Stage Agent DAG · Verifiable Source Lineage",
+    architectureHighlights: [
+      "Natural-language schema synthesis infers entity constraints, deduplication primary keys, and discovery queries automatically.",
+      "Live pipeline DAG telemetry stream tracking source harvesting and validation stages in real time.",
+      "Every extracted data record links back to verifiable source citations inside an interactive data workbench.",
+    ],
+    stack: ["TypeScript", "React", "Multi-Agent DAG", "Structured Extraction", "Vercel"],
+    liveUrl: "https://provenance-zeta.vercel.app",
+    githubUrl: "https://github.com/sachinn-alt/Provenance",
+    dnsNote: "Add CNAME `provenance` -> `cname.vercel-dns.com` and attach domain in Vercel.",
+  },
+  {
+    slug: "terraframe",
+    name: "Terraframe AI",
+    subdomain: "terraframe.iamsachin.tech",
+    hostLabel: "Vercel + Cloudinary + Gemini",
+    cnameTarget: "cname.vercel-dns.com",
+    status: "live",
+    featured: true,
+    year: "2026",
+    category: "Civic & Applied",
+    tags: ["ESG Verification", "Cloudinary", "Gemini Vision"],
+    tagline:
+      "Impact & sustainability media verification platform turning raw field photos and drone footage into SHA-256 signed ESG timelines.",
+    summary:
+      "Built for Code Cubicle 6 (Cloudinary Track). Terraframe ingests unindexed restoration field media, computes SHA-256 hashes and binary EXIF coordinates, applies programmable Cloudinary CDN transformations, and pairs Gemini Vision UN SDG object quantification with Haversine before-and-after alignment.",
+    impactMetric: "SHA-256 EXIF Proof · Multimodal ESG Audit Pipeline",
+    architectureHighlights: [
+      "Telemetry ingestion agent extracts cryptographic SHA-256 fingerprints and geolocation EXIF metadata.",
+      "Programmable Cloudinary media pipeline handling dynamic transformations, watermarking, and visual deltas.",
+      "Gemini Vision & Haversine spatial-temporal alignment pairing field evidence across restoration timelines.",
+    ],
+    stack: ["TypeScript", "React", "Cloudinary CDN", "Gemini Vision", "SHA-256", "Vercel"],
+    liveUrl: "https://terraframe-kappa.vercel.app",
+    githubUrl: "https://github.com/sachinn-alt/terraframe",
+    dnsNote: "Add CNAME `terraframe` -> `cname.vercel-dns.com` and link domain in Vercel.",
+  },
+  {
+    slug: "razor-recovery-app",
+    name: "RazorRecovery",
+    subdomain: "razorrecovery.iamsachin.tech",
+    hostLabel: "Vercel + SQLite WAL",
+    cnameTarget: "cname.vercel-dns.com",
+    status: "live",
+    featured: false,
+    year: "2026",
+    category: "Full-Stack",
+    tags: ["FinTech", "Razorpay", "Revenue Recovery"],
+    tagline:
+      "Autonomous payment failure recovery, 15-minute cart-lock micro-checkouts, and bank outage telemetry for Indian D2C commerce.",
+    summary:
+      "Intercepts failed 3DS OTP drop-offs, issuer downtimes, and UPI limits in real time, routing customers into zero-friction 1-click recovery checkouts across WhatsApp, SMS, and email with automated UTR dispute reconciliation.",
+    impactMetric: "HMAC-SHA256 Signed · DPDP Act 2023 Aligned",
+    architectureHighlights: [
+      "4-stage automated drip recovery cadence (T+0m to T+24h) paired with 15-minute dynamic cart locks.",
+      "Node.js + SQLite WAL persistence with HMAC-SHA256 webhook verification and money-debited UTR resolution.",
+    ],
+    stack: ["React 19", "TypeScript", "Vite", "Node.js", "SQLite WAL", "Razorpay", "Vercel"],
+    liveUrl: "https://razorrecovery.vercel.app",
+    githubUrl: "https://github.com/sachinn-alt/razor-recovery-app",
+    dnsNote: "Add CNAME `razorrecovery` -> `cname.vercel-dns.com` in Vercel Domains.",
+  },
+  {
+    slug: "pm-kisan-sahayak",
+    name: "PM-KISAN Sahayak",
+    subdomain: "pmkisan.iamsachin.tech",
+    hostLabel: "Vercel Production",
+    cnameTarget: "cname.vercel-dns.com",
+    status: "live",
+    featured: false,
+    year: "2026",
+    category: "Civic & Applied",
+    tags: ["GovTech", "Voice-First", "Hindi UX"],
+    tagline:
+      "Voice-first, WhatsApp-ready citizen DBT companion helping 11+ crore Indian farmers diagnose PFMS rejections and print CSC Seva Parchi slips.",
+    summary:
+      "Translates cryptic PFMS rejection codes (eKYC expiry, Aadhaar-bank mismatch, land seeding gaps) into plain Hindi voice guidance, nearby Common Service Center (CSC) lookup, and printable zero-fee Seva Parchi action slips.",
+    impactMetric: "88% Faster Resolution Model · ₹1,420/Yr Farmer Savings",
+    architectureHighlights: [
+      "WhatsApp guidance bot simulator with Hindi audio read-aloud and 1-tap printable Seva Parchi receipts.",
+      "CSC locator filtering biometric eKYC, Aadhaar bank seeding, and land mutation centers with anti-fraud zero-fee notices.",
+    ],
+    stack: ["JavaScript", "React", "Web Speech API", "Interactive Maps", "Vercel"],
+    liveUrl: "https://pm-kisan-sahayak.vercel.app",
+    githubUrl: "https://github.com/sachinn-alt/pm-kisan-sahayak",
+    dnsNote: "Add CNAME `pmkisan` -> `cname.vercel-dns.com` in Vercel Domains.",
+  },
+  {
+    slug: "beacon",
+    name: "Beacon",
+    subdomain: "beacon.iamsachin.tech",
+    hostLabel: "Google Cloud Run",
+    cnameTarget: "ghs.googlehosted.com",
+    status: "live",
+    featured: false,
+    year: "2026",
+    category: "Civic & Applied",
+    tags: ["3D Tactile UI", "Civic AI", "Cloud Run"],
+    tagline:
+      "Hyperlocal 3D-tactile civic infrastructure platform leveraging server-side AI agents to triage, validate, and track neighborhood grievances.",
+    summary:
+      "Combines an interactive 3D neobrutalist map grid with server-side AI image/text validation to score grievance severity, filter duplicates, and power community upvote verification leaderboards.",
+    impactMetric: "AI Severity Triage · 3D Neobrutalist Civic Grid",
+    architectureHighlights: [
+      "Server-side AI agent inspects citizen reports and photos to classify severity and deduplicate alerts.",
+      "Neighborhood verification mechanic awarding civic reputation points for community-confirmed infrastructure issues.",
+    ],
+    stack: ["TypeScript", "React", "3D Tactile UI", "AI Triage", "Google Cloud Run"],
+    liveUrl: "https://ais-pre-cn2bunjhg3x3quta3aq7xy-235786612474.asia-southeast1.run.app",
+    githubUrl: "https://github.com/sachinn-alt/beacon",
+    dnsNote: "Map custom domain in Google Cloud Run or proxy through Vercel/Cloudflare.",
+  },
+  {
+    slug: "space-event-navigator",
+    name: "Space Event Navigator",
+    subdomain: "space.iamsachin.tech",
+    hostLabel: "Kotlin Native Android",
+    cnameTarget: "Pending release distribution",
+    status: "staged",
+    featured: false,
+    year: "2026",
+    category: "Full-Stack",
+    tags: ["Kotlin", "Android", "Space Telemetry"],
+    tagline:
+      "Native Kotlin space mission explorer tracking orbital rocket launches, satellite telemetry, and astronomical celestial events.",
+    summary:
+      "Transforms complex mission telemetry, orbital schedules, and celestial alignment data into an interactive Android experience engineered in native Kotlin.",
+    impactMetric: "Native Kotlin App · Real-Time Launch & Mission Feeds",
+    architectureHighlights: [
+      "Clean native Kotlin UI surfacing orbital rocket launch countdowns and astronomical event calendars.",
+      "Structured telemetry aggregation across public space mission feeds.",
+    ],
+    stack: ["Kotlin", "Android SDK", "Space APIs", "Coroutines"],
+    githubUrl: "https://github.com/sachinn-alt/space-event-navigator",
+    dnsNote: "Publish web companion or APK landing page and assign `space.iamsachin.tech`.",
+  },
+  {
+    slug: "ecosphere",
+    name: "EcoSphere",
+    subdomain: "ecosphere.iamsachin.tech",
+    hostLabel: "GitHub Repository",
+    cnameTarget: "sachinn-alt.github.io",
+    status: "staged",
+    featured: false,
+    year: "2026",
+    category: "Civic & Applied",
+    tags: ["Climate Math", "SPA", "DEFRA / EPA"],
+    tagline:
+      "Interactive carbon footprint calculator and planetary warming simulator aligned with US EPA and UK DEFRA emission factors.",
+    summary:
+      "Models annual CO2e across transportation, home energy clean-mix offsets, diet profiles, and lifestyle consumption with interactive forecast sliders and gamified reduction commitments.",
+    impactMetric: "EPA & UK DEFRA Aligned · Multi-Factor Emissions Engine",
+    architectureHighlights: [
+      "Deterministic kg CO2e/year physics model spanning 4 consumption domains and clean-energy offsets.",
+      "Donut/Bar visual analytics paired with global adoption temperature & sea-level impact simulation.",
+    ],
+    stack: ["JavaScript", "React", "Interactive Charts", "Emissions Math"],
+    githubUrl: "https://github.com/sachinn-alt/ecosphere",
+    dnsNote: "Deploy static SPA to Vercel or GitHub Pages and point `ecosphere.iamsachin.tech`.",
+  },
+];
+
+const syncedProjects = githubSyncedRaw as PortfolioProject[];
+const seenKeys = new Set(
+  CURATED_PROJECTS.map((p) => p.slug.toLowerCase())
+);
+
+export const PROJECTS: PortfolioProject[] = [
+  ...CURATED_PROJECTS,
+  ...syncedProjects.filter((p) => !seenKeys.has(p.slug.toLowerCase())),
 ];
 
 export const RESUME_SUMMARY =

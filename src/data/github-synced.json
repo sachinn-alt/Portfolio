@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "travel-site",
+    "name": "Travel Site",
+    "subdomain": "travel-site.iamsachin.tech",
+    "hostLabel": "GitHub · JavaScript",
+    "cnameTarget": "Pending deployment host",
+    "status": "staged",
+    "featured": false,
+    "year": "2026",
+    "category": "Full-Stack",
+    "tags": [
+      "GitHub Sync",
+      "JavaScript"
+    ],
+    "tagline": "Travel Site — open-source JavaScript repository built under @sachinn-alt.",
+    "summary": "Travel Site — open-source JavaScript repository built under @sachinn-alt.",
+    "impactMetric": "JavaScript · Synced from GitHub (2026)",
+    "architectureHighlights": [
+      "Synced automatically from sachinn-alt/travel-site via npm run sync:github."
+    ],
+    "stack": [
+      "JavaScript"
+    ],
+    "githubUrl": "https://github.com/sachinn-alt/travel-site",
+    "dnsNote": "Point CNAME travel-site -> target host when attaching travel-site.iamsachin.tech."
+  },
+  {
+    "slug": "space-mission-tracker",
+    "name": "Space Mission Tracker",
+    "subdomain": "space-mission-tracker.iamsachin.tech",
+    "hostLabel": "GitHub · TypeScript",
+    "cnameTarget": "Pending deployment host",
+    "status": "staged",
+    "featured": false,
+    "year": "2026",
+    "category": "Full-Stack",
+    "tags": [
+      "GitHub Sync",
+      "TypeScript"
+    ],
+    "tagline": "Space Mission Tracker — open-source TypeScript repository built under @sachinn-alt.",
+    "summary": "Space Mission Tracker — open-source TypeScript repository built under @sachinn-alt.",
+    "impactMetric": "TypeScript · Synced from GitHub (2026)",
+    "architectureHighlights": [
+      "Synced automatically from sachinn-alt/space-mission-tracker via npm run sync:github."
+    ],
+    "stack": [
+      "TypeScript"
+    ],
+    "githubUrl": "https://github.com/sachinn-alt/space-mission-tracker",
+    "dnsNote": "Point CNAME space-mission-tracker -> target host when attaching space-mission-tracker.iamsachin.tech."
+  },
+  {
+    "slug": "smart-recipe-generator",
+    "name": "Smart Recipe Generator",
+    "subdomain": "smart-recipe-generator.iamsachin.tech",
+    "hostLabel": "GitHub · Python",
+    "cnameTarget": "Pending deployment host",
+    "status": "staged",
+    "featured": false,
+    "year": "2026",
+    "category": "Full-Stack",
+    "tags": [
+      "GitHub Sync",
+      "Python"
+    ],
+    "tagline": "An intelligent recipe recommendation web application that suggests recipes based on available ingredients, cuisine preferences, and dietary needs. Built using Python, NLP, TF-IDF, Cosine Similarity, and Streamlit.",
+    "summary": "An intelligent recipe recommendation web application that suggests recipes based on available ingredients, cuisine preferences, and dietary needs. Built using Python, NLP, TF-IDF, Cosine Similarity, and Streamlit.",
+    "impactMetric": "Python · Synced from GitHub (2026)",
+    "architectureHighlights": [
+      "Synced automatically from sachinn-alt/smart-recipe-generator via npm run sync:github."
+    ],
+    "stack": [
+      "Python"
+    ],
+    "githubUrl": "https://github.com/sachinn-alt/smart-recipe-generator",
+    "dnsNote": "Point CNAME smart-recipe-generator -> target host when attaching smart-recipe-generator.iamsachin.tech."
+  }
+]
